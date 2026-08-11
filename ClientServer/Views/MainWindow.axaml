@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="800"
+        d:DesignHeight="450"
+        xmlns:vm="clr-namespace:ClientServer.ViewModels"
+        x:DataType="vm:MainWindowVM"
+        x:Class="ClientServer.MainWindow"
+        Title="ClientServer">
+<Grid ColumnDefinitions="Auto, *" Background="Black">
+    <Grid Grid.Column="0" Width="180" RowDefinitions="*, Auto">
+        <Border Background="Gray"
+                Grid.Row="0"
+                CornerRadius="4"
+                Margin="14, 14, 0, 14"
+                Padding="8">
+            <Grid RowDefinitions="Auto, Auto, Auto">
+                <TextBox Watermark="Имя" Text="{Binding Name}" Grid.Row="0" Margin="0, 0, 0, 5"/>
+                <TextBox Watermark="Цена" Text="{Binding Price}" Grid.Row="1"/>
+                <CheckBox Content="Установлено" IsChecked="{Binding IsInstalled} " Grid.Row="2"/>
+            </Grid>
+        </Border>
+        <Button Grid.Row="1" HorizontalAlignment="Stretch" Height="36" Background="DimGray" Margin="14, 0, 0, 14" Content="Добавить" Command="{Binding CreateGameCommand}"/>
+    </Grid>
+    <Grid Grid.Column="1" RowDefinitions="*, Auto" >
+
+        <Border Background="Gray"
+                Grid.Row="0"
+                CornerRadius="4"
+                Margin="14"
+                Padding="8">
+
+            <DataGrid ItemsSource="{Binding Games}"
+                      HorizontalAlignment="Stretch" Name="MomDG"
+                      VerticalAlignment="Stretch">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Имя" Width="*" IsReadOnly="False"
+                                        Binding="{Binding Name}"/>
+
+                    <DataGridTextColumn Header="Цена" Width="*" IsReadOnly="False"
+                                        Binding="{Binding Price}"/>
+
+                    <DataGridCheckBoxColumn Header="Установлено ли" IsReadOnly="False"
+                                            Binding="{Binding IsInstalled}"/>
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button CommandParameter="{Binding}"
+                                        Content="X" Background="Red" Foreground="Black" Command="{Binding #MomDG.DataContext.DeleteGameCommand}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Обновить" Background="Yellow" Foreground="Black" CommandParameter="{Binding} " Command="{Binding #MomDG.DataContext.UpdateGameCommand}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+        
+
+    </Grid>
+    </Grid>
+</Window>
