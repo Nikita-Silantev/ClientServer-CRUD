@@ -1,0 +1,26 @@
+# Build
+bin/
+obj/
+
+# Rider
+.idea/
+
+# Visual Studio
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# OS files
+.DS_Store
+
+# Logs
+*.log
+
+# Local configuration
+appsettings.Development.json
+
+# Environment files
+.env
+.env.*
